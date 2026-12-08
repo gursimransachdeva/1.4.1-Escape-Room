@@ -53,6 +53,30 @@ public class EscapeRoom
     // set up game
     boolean play = true;
     while (play)
+      if (input.equals("right") || input.equals("r")) {
+        px = px + m;
+      }
+      else if (input.equals("left") || input.equals("l")) {
+        px = px - m;
+      }
+      else if (input.equals("up") || input.equals("u")){
+        py = py + m;
+      }
+      else if (input.equals("down") || input.equals("d")){
+        py = py - m;
+      }
+      else if (input.equals("jump") || input.equals("jr")){
+        px = px + 2m;
+      }
+      else if (input.equals("jumpleft") || input.equals("jl")){
+        px = px- 2m;
+      }
+      else if (input.equals("jumpup") || input.equals("ju")){
+        py = py + 2m;
+      }
+      else if (input.equals("jumpdown") || input.equals("jd")){
+        py = py - 2m;
+      }
     {
 
       // get user command and validate

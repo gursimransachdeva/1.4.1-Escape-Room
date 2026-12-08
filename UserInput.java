@@ -1,55 +1,99 @@
-/**
- * Validate user input according to string array of acceptable inputs.
- * 
- * @author GShorr, PLTW
- * @version 4/16/2019
- */
+/*
+* Problem 1: Escape Room
+* 
+* V1.0
+* 10/10/2019
+* Copyright(c) 2019 PLTW to present. All rights reserved
+*/
 import java.util.Scanner;
 
- public class UserInput
+/**
+ * Create an escape room game where the player must navigate
+ * to the other side of the screen in the fewest steps, while
+ * avoiding obstacles and collecting prizes.
+ */
+public class EscapeRoom
 {
-    /**
-     * Verifies that one of the string array provided as an argument will be
-     * returned. 
-     * <P>
-     * Example usage:
-     * String input = User.getValidInput("yes", "no", "y", "n");
-     * <P>
-     * Only yes, no, y, and n are valid inputs. If the user types anything
-     * else, they will be prompted to re-enter.
-     * <P>
-     * Uppercase versions of the commands are acceptable and automatically
-     * converted to lowercase prior to validating.
-     * <P>
-     * @return the valid command the user entered
-     * 
-     */
+  /* TO-DO: Process game commands from user input:
+      right, left, up, down: move player size of move, m, if player try to go off grid or bump into wall, score decreases
+      jump over 1 space: player cannot jump over walls
+      pick up prize: score increases, if there is no prize, penalty
+      help: display all possible commands
+      end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
+      replay: shows number of player steps and resets the board, player or another player can play the same board
+        
+      if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
+      Note that you must adjust the score with any method that returns a score
+      Optional: create a custom image for player - use the file player.png on disk
+    */
 
-    final static Scanner sc = new Scanner(System.in);
-
-    public static String getValidInput(String[] validInputs)
-    {
-        String input = "";
-        boolean valid = false;
-        do
-        {
-            input = getLine().toLowerCase();
-            for(String str : validInputs)
-            {
-                if(input.equals(str.toLowerCase()))
-                    valid = true;
-            }
-            if(!valid)
-                System.out.print("Invalid input. Please try again\n>");
-        }
-        while(!valid);
-        return input;
-    }
+  public static void main(String[] args) 
+  {      
+    // welcome message
+    System.out.println("Welcome to EscapeRoom!");
+    System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
+    System.out.println("pick up all the prizes.\n");
     
-    public static String getLine()
+    GameGUI game = new GameGUI();
+    game.createBoard();
+
+    // size of move
+    int m = 60; 
+    // individual player moves
+    int px = 0;
+    int py = 0; 
+    
+    int score = 0;
+
+    Scanner in = new Scanner(System.in);
+    String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
+    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
+    "pickup", "p", "quit", "q", "replay", "help", "?"};
+  
+    // set up game
+    boolean play = true;
+    while (play)
+      if (input.equals("right") || input.equals("r")) {
+        px = px + m;
+      }
+      else if (input.equals("left") || input.equals("l")) {
+        px = px - m;
+      }
+      else if (input.equals("up") || input.equals("u")){
+        py = py + m;
+      }
+      else if (input.equals("down") || input.equals("d")){
+        py = py - m;
+      }
+      else if (input.equals("jump") || input.equals("jr")){
+        px = px + 2m;
+      }
+      else if (input.equals("jumpleft") || input.equals("jl")){
+        px = px- 2m;
+      }
+      else if (input.equals("jumpup") || input.equals("ju")){
+        py = py + 2m;
+      }
+      else if (input.equals("jumpdown") || input.equals("jd")){
+        py = py - 2m;
+      }
     {
-        return sc.nextLine();
+
+      // get user command and validate
+      System.out.print("Enter command:");
+      String input = UserInput.getValidInput(validCommands);
+
+	    /* process user commands*/
+    
+      /* uncomment when user quits */
+      // play = false;
     }
 
+    score += game.endGame();
 
+    System.out.println("score=" + score);
+    System.out.println("steps=" + game.getSteps());
   }
+}
+
+        

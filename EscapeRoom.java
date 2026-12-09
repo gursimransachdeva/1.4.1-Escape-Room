@@ -90,6 +90,9 @@ public class EscapeRoom
         py = py + 2*m;
 		    game.movePlayer(0, 2*m);
       }
+	  else if (input.equals("pickup") || input.equals("p"){
+		  game.pickupPrize()
+	  }
     
       /* uncomment when user quits */
       // play = false;

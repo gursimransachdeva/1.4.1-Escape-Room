@@ -52,46 +52,44 @@ public class EscapeRoom
   
     // set up game
     boolean play = true;
-    while (play)
-      if (in.equals("right") || in.equals("r")) {
-        px = px + m;
-		game.movePlayer(m, 0);
-      }
-      else if (in.equals("left") || in.equals("l")) {
-        px = px - m;
-		game.movePlayer(-m, 0);
-      }
-      else if (in.equals("up") || in.equals("u")){
-        py = py + m;
-		game.movePlayer(0, m);
-      }
-      else if (in.equals("down") || in.equals("d")){
-        py = py - m;
-		game.movePlayer(0, -m);
-      }
-      else if (in.equals("jump") || in.equals("jr")){
-        px = px + 2 * m;
-		game.movePlayer(2*m, 0);
-      }
-      else if (in.equals("jumpleft") || in.equals("jl")){
-        px = px- 2*m;
-		game.movePlayer(-2*m, 0);
-      }
-      else if (in.equals("jumpup") || in.equals("ju")){
-        py = py + 2*m;
-		game.movePlayer(0, 2*m);
-      }
-      else if (in.equals("jumpdown") || in.equals("jd")){
-        py = py - (2*m);
-		game.movePlayer(0, -2*m);
-      }
-    {
+    while (play) {
 
       // get user command and validate
-      System.out.print("Enter command:");
+      System.out.println("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
-	    /* process user commands*/
+	    if (input.equals("right") || input.equals("r")) {
+        px = px + m;
+		    game.movePlayer(m, 0);
+      }
+      else if (input.equals("left") || input.equals("l")) {
+        px = px - m;
+		    game.movePlayer(-m, 0);
+      }
+      else if (input.equals("up") || input.equals("u")){
+        py = py + m;
+		    game.movePlayer(0, m);
+      }
+      else if (input.equals("down") || input.equals("d")){
+        py = py - m;
+		    game.movePlayer(0, -m);
+      }
+      else if (input.equals("jump") || input.equals("jr")){
+        px = px + 2 * m;
+		    game.movePlayer(2*m, 0);
+      }
+      else if (input.equals("jumpleft") || input.equals("jl")){
+        px = px- 2*m;
+		    game.movePlayer(-2*m, 0);
+      }
+      else if (input.equals("jumpup") || input.equals("ju")){
+        py = py + 2*m;
+		    game.movePlayer(0, 2*m);
+      }
+      else if (input.equals("jumpdown") || input.equals("jd")){
+        py = py - (2*m);
+		    game.movePlayer(0, -2*m);
+      }
     
       /* uncomment when user quits */
       // play = false;
@@ -103,5 +101,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        

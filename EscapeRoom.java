@@ -90,17 +90,18 @@ public class EscapeRoom
         py = py + 2*m;
 		game.movePlayer(0, 2*m);
       }
-	    else if (input.equals("pickup") || input.equals("p")){
-		  score += game.pickupPrize();
+	  else if (input.equals("pickup") || input.equals("p")){
+		score += game.pickupPrize();
 	    }
       else if (input.equals("quit") || input.equals("q")){
-      play = false;
+      	play = false;
       }
       else if (input.equals("replay")){
         game.replay();
       }
-      /* uncomment when user quits */
-      // play = false;
+	  else if (input.equals("help") || input.equals("?")){
+		System.out.println("Commands: right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ?");
+	  }
     }
 
     score += game.endGame();

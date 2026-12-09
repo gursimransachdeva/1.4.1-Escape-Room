@@ -67,14 +67,14 @@ public class EscapeRoom
 		    game.movePlayer(-m, 0);
       }
       else if (input.equals("up") || input.equals("u")){
-        py = py + m;
-		    game.movePlayer(0, m);
-      }
-      else if (input.equals("down") || input.equals("d")){
         py = py - m;
 		    game.movePlayer(0, -m);
       }
-      else if (input.equals("jump") || input.equals("jr")){
+      else if (input.equals("down") || input.equals("d")){
+        py = py + m;
+		    game.movePlayer(0, m);
+      }
+      else if (input.equals("jumpright") || input.equals("jr")){
         px = px + 2 * m;
 		    game.movePlayer(2*m, 0);
       }
@@ -83,12 +83,12 @@ public class EscapeRoom
 		    game.movePlayer(-2*m, 0);
       }
       else if (input.equals("jumpup") || input.equals("ju")){
-        py = py + 2*m;
-		    game.movePlayer(0, 2*m);
+        py = py - 2*m;
+		    game.movePlayer(0, -2*m);
       }
       else if (input.equals("jumpdown") || input.equals("jd")){
-        py = py - (2*m);
-		    game.movePlayer(0, -2*m);
+        py = py + 2*m;
+		    game.movePlayer(0, 2*m);
       }
     
       /* uncomment when user quits */

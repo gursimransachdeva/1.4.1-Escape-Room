@@ -96,6 +96,9 @@ public class EscapeRoom
       else if (input.equals("quit") || input.equals("q")){
       play = false;
       }
+      else if (input.equals("replay")){
+        game.replay();
+      }
       /* uncomment when user quits */
       // play = false;
     }

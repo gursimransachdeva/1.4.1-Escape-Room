@@ -70,20 +70,20 @@ public class EscapeRoom
 		game.movePlayer(0, -m);
       }
       else if (input.equals("jump") || input.equals("jr")){
-        px = px + 2m;
-		game.movePlayer(2m, 0);
+        px = px + 2 * m;
+		game.movePlayer(2*m, 0);
       }
       else if (input.equals("jumpleft") || input.equals("jl")){
-        px = px- 2m;
-		game.movePlayer(-2m, 0);
+        px = px- 2*m;
+		game.movePlayer(-2*m, 0);
       }
       else if (input.equals("jumpup") || input.equals("ju")){
-        py = py + 2m;
-		game.movePlayer(0, 2m);
+        py = py + 2*m;
+		game.movePlayer(0, 2*m);
       }
       else if (input.equals("jumpdown") || input.equals("jd")){
-        py = py - 2m;
-		game.movePlayer(0, -2m);
+        py = py - (2*m);
+		game.movePlayer(0, -2*m);
       }
     {
 

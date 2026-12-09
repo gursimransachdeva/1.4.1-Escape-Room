@@ -91,7 +91,7 @@ public class EscapeRoom
 		    game.movePlayer(0, 2*m);
       }
 	  else if (input.equals("pickup") || input.equals("p"){
-		  game.pickupPrize()
+		  game.pickupPrize();
 	  }
     
       /* uncomment when user quits */

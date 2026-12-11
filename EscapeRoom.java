@@ -100,7 +100,16 @@ public class EscapeRoom
         game.replay();
       }
 	  else if (input.equals("help") || input.equals("?")){
-		System.out.println("Commands: right, left, up, down, r, l, u, d, jump, jr, jumpleft, jl, jumpup, ju, jumpdown, jd, pickup, p, quit, q, replay, help, ?");
+		  System.out.println("Commands: Type right or r to go right" );
+      System.out.println("left or l to go left ");
+      System.out.println("up or u to go up ");
+      System.out.println("down or d to go down ");
+      System.out.println("jumpup or ju to go up 2 spaces ");
+      System.out.println("jumpright or jr to go right 2 spaces ");
+      System.out.println("jumpleft or jl to go left 2 spaces ");
+      System.out.println("jumpdown or jd to go down 2 spaces ");
+      System.out.println("quit or q to end game ");
+      System.out.println("replay to restart the game ");
 	  }
     }
 

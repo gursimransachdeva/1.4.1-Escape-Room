@@ -33,6 +33,7 @@ public class EscapeRoom
     System.out.println("Welcome to EscapeRoom!");
     System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
     System.out.println("pick up all the prizes.\n");
+    System.out.println("Type in 'help' or '?' for controls.")
     
     GameGUI game = new GameGUI();
     game.createBoard();

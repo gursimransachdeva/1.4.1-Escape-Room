@@ -382,11 +382,6 @@ public class GameGUI extends JComponent
     g.drawImage(bgImage, 0, 0, null);
 
     // add (invisible) traps
-    for (Rectangle t : traps)
-    {
-      g2.setPaint(Color.WHITE); 
-      g2.fill(t);
-    }
 
     // add prizes
     for (Rectangle p : prizes)
